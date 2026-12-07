@@ -4852,6 +4852,12 @@ get_program_header_size (bfd *abfd, struct bfd_link_info *info)
       ++segs;
     }
 
+  if (info != NULL && info->wxneeded)
+    {
+      /* We need a PT_OXIDEBSD_WXNEEDED segment.  */
+      ++segs;
+    }
+
   if (elf_sframe (abfd))
     {
       /* We need a PT_GNU_SFRAME segment.  */
@@ -5651,6 +5657,20 @@ bfd_elf_map_sections_to_segments (bfd *abfd,
 	      m->p_size = info->stacksize;
 	      m->p_size_valid = 1;
 	    }
+
+	  *pm = m;
+	  pm = &m->next;
+	}
+
+      if (info != NULL && info->wxneeded)
+	{
+	  m = bfd_zalloc (abfd, sizeof (*m));
+	  if (m == NULL)
+	    goto error_return;
+	  m->next = NULL;
+	  m->p_type = PT_OXIDEBSD_WXNEEDED;
+	  m->p_flags = PF_X;
+	  m->p_flags_valid = 1;
 
 	  *pm = m;
 	  pm = &m->next;

@@ -436,6 +436,9 @@ struct bfd_link_info
   /* TRUE if GNU_PROPERTY_MEMORY_SEAL should be generated.  */
   unsigned int memory_seal: 1;
 
+  /* OxideBSD: "-z wxneeded", a PT_OXIDEBSD_WXNEEDED segment.  */
+  unsigned int wxneeded: 1;
+
   /* Nonzero if .eh_frame_hdr section and PT_GNU_EH_FRAME ELF segment
      should be created.  1 for DWARF2 tables, 2 for compact tables.  */
   unsigned int eh_frame_hdr_type: 2;

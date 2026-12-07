@@ -2362,6 +2362,8 @@ elf_static_list_options (FILE *file)
   fprintf (file, _("\
   -z execstack                Mark executable as requiring executable stack\n"));
   fprintf (file, _("\
+  -z wxneeded                 OxideBSD: mark executable as needing W+X mappings\n"));
+  fprintf (file, _("\
   -z noexecstack              Mark executable as not requiring executable stack\n"));  
   fprintf (file, _("\
   --warn-execstack-objects    Generate a warning if an object file requests an executable stack\n"));
